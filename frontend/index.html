@@ -14,7 +14,22 @@
         <h1>Medicine Tracker</h1>
     </header>
     <main>
+        <section class="card form-card">
+            <h2>Add a New Medicine</h2>
+            <form id="medicine-form">
+                <label for="name">Medicine Name: </label>
+                <input type="text" id="name" name="name" required>
+                <label for="price">Price ($): </label>
+                <input type="number" id="price" name="price" step="0.01">
+                <button type="submit">Add Medicine</button>
+            </form>
+            <p id="form-message"></p>
+        </section>
 
+        <section>
+            <h2>Available Medicine</h2>
+            <div id="medicine-list" class="medicine-grid"></div>
+        </section>
     </main>
     <script src="script.js"></script>
 </body>

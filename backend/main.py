@@ -125,6 +125,20 @@ def delete_med(name: str = Form(...)):
     return {"error": "Medicine not found"}
 
 # Add your average function here
+@app.get("/average")
+def average():
+    with open('data.json') as meds:
+        data = json.load(meds)
+    medicines = data.get("medicines", [])
+
+    if not medicines:
+        return {"average": None, "message": "Medicines not available."}
+    
+    prices = [med["price"] for med in medicines if isinstance(med.get("price"), (int, float))]
+
+    avPrice = sum(prices) / len(medicines)
+
+    return {"average": round(avPrice, 2)}
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
